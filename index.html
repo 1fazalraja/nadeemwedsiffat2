@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#32030C" />
+  <title>Nadeem Saifi &amp; Iffat Shehreen — Wedding Invitation</title>
+  <meta name="description" content="In the name of Allah, Most Beneficent & Most Merciful. You are warmly invited to celebrate the Nikah & Dawat-e-Walima of Nadeem Saifi and Iffat Shehreen." />
+
+  <!-- Luxury Editorial & Calligraphic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Subtle Desktop Theater Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Invitation App Shell (Mobile-First 440px Portrait Frame on Desktop, Full-Bleed on Mobile) -->
+  <div class="invite-shell" id="inviteShell">
+
+    <!-- ================================================================
+         SCENE 0: REF2-INSPIRED 3D EMBOSSED BURGUNDY ENVELOPE OPENER
+         ================================================================ -->
+    <div class="envelope-stage" id="envelopeStage" role="dialog" aria-label="Tap to open wedding invitation">
+      <!-- SVG Clip-Path Definitions for Rounded-Apex Four-Flap Envelope -->
+      <svg class="envelope-clip-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="clipFlapTop" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 1,0 L 0.57,0.475 Q 0.50,0.535 0.43,0.475 Z" />
+          </clipPath>
+          <clipPath id="clipFlapBottom" clipPathUnits="objectBoundingBox">
+            <path d="M 0,1 L 0.43,0.525 Q 0.50,0.465 0.57,0.525 L 1,1 Z" />
+          </clipPath>
+          <clipPath id="clipFlapLeft" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 0.455,0.44 Q 0.515,0.50 0.455,0.56 L 0,1 Z" />
+          </clipPath>
+          <clipPath id="clipFlapRight" clipPathUnits="objectBoundingBox">
+            <path d="M 1,0 L 0.545,0.44 Q 0.485,0.50 0.545,0.56 L 1,1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Subtle Interior Shadow Behind Center Seam (Fades as Flaps Part) -->
+      <div class="envelope-inner-shadow" aria-hidden="true"></div>
+
+      <!-- Bottom Triangular Embossed Flap -->
+      <div class="envelope-flap flap-bottom" id="flapBottom" aria-hidden="true">
+        <div class="flap-clipped flap-clipped-bottom">
+          <canvas class="envelope-flap-canvas" id="flapCanvasBottom"></canvas>
+          <div class="flap-edge-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Left Triangular Embossed Flap -->
+      <div class="envelope-flap flap-left" id="flapLeft" aria-hidden="true">
+        <div class="flap-clipped flap-clipped-left">
+          <canvas class="envelope-flap-canvas" id="flapCanvasLeft"></canvas>
+          <div class="flap-edge-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Right Triangular Embossed Flap -->
+      <div class="envelope-flap flap-right" id="flapRight" aria-hidden="true">
+        <div class="flap-clipped flap-clipped-right">
+          <canvas class="envelope-flap-canvas" id="flapCanvasRight"></canvas>
+          <div class="flap-edge-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Top Triangular Embossed Flap -->
+      <div class="envelope-flap flap-top" id="flapTop" aria-hidden="true">
+        <div class="flap-clipped flap-clipped-top">
+          <canvas class="envelope-flap-canvas" id="flapCanvasTop"></canvas>
+          <div class="flap-edge-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Clickable Full-Stage Trigger & Center Brushed Metallic Gold Wax Seal -->
+      <button type="button" class="envelope-open-trigger" id="tapToOpenBtn" aria-label="Tap wax seal to open wedding invitation">
+        <span class="wax-seal" id="envelopeSeal">
+          <svg class="wax-seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <radialGradient id="goldWaxBase" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#fff4cc" />
+                <stop offset="28%" stop-color="#ebd088" />
+                <stop offset="62%" stop-color="#c99d4a" />
+                <stop offset="88%" stop-color="#9c7129" />
+                <stop offset="100%" stop-color="#765018" />
+              </radialGradient>
+              <linearGradient id="goldRimStroke" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#fff8de" />
+                <stop offset="45%" stop-color="#d5ab5a" />
+                <stop offset="78%" stop-color="#8b6120" />
+                <stop offset="100%" stop-color="#f3d893" />
+              </linearGradient>
+              <radialGradient id="goldInnerRecess" cx="62%" cy="66%" r="68%">
+                <stop offset="0%" stop-color="#f8e3a6" />
+                <stop offset="55%" stop-color="#d7af5f" />
+                <stop offset="100%" stop-color="#9b7028" />
+              </radialGradient>
+              <filter id="monogramEmboss" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0.8" dy="1.1" stdDeviation="0.6" flood-color="#5d3c0d" flood-opacity="0.72" />
+                <feDropShadow dx="-0.6" dy="-0.7" stdDeviation="0.4" flood-color="#fff7da" flood-opacity="0.65" />
+              </filter>
+            </defs>
+            <!-- Outer Metallic Gold Wax Seal Disc -->
+            <circle cx="60" cy="60" r="56" fill="url(#goldWaxBase)" stroke="url(#goldRimStroke)" stroke-width="2.2" />
+            <!-- Soft Brushed Outer Bevel -->
+            <circle cx="60" cy="60" r="50.5" fill="none" stroke="rgba(255,247,214,0.52)" stroke-width="1.2" />
+            <!-- Inner Stamped Medallion -->
+            <circle cx="60" cy="60" r="46" fill="url(#goldInnerRecess)" stroke="#8b6220" stroke-width="1.1" />
+            <circle cx="60" cy="60" r="43.5" fill="none" stroke="rgba(255,245,204,0.45)" stroke-width="0.9" />
+            <!-- Engraved Calligraphic Monogram: N I (Nadeem & Iffat) -->
+            <text
+              x="59"
+              y="72"
+              text-anchor="middle"
+              fill="#7c5316"
+              stroke="#fae5a5"
+              stroke-width="0.45"
+              font-family="'Pinyon Script', 'Great Vibes', cursive"
+              font-size="40"
+              letter-spacing="1"
+              filter="url(#monogramEmboss)"
+            >NI</text>
+          </svg>
+          <span class="wax-seal-sheen" aria-hidden="true"></span>
+        </span>
+        <span class="envelope-hint">Tap seal to open</span>
+      </button>
+    </div>
+
+    <!-- Ambient Golden Stardust Particle Overlay -->
+    <canvas class="sparkle-canvas" id="sparkleCanvas" aria-hidden="true"></canvas>
+
+    <!-- ================================================================
+         MAIN SCROLLABLE WEDDING INVITATION CONTENT
+         ================================================================ -->
+    <main class="invite-content" id="inviteContent">
+
+      <!-- ==============================================================
+           SECTION 1: VELVET HERO INVITATION CARD (00:06 - 00:07)
+           ============================================================== -->
+      <section class="hero-section" id="hero">
+        <!-- Photorealistic Crimson Velvet, Chandelier, Candelabra & Floral Frame -->
+        <div class="hero-velvet-bg" aria-hidden="true">
+          <img
+            src="assets/hero-frame.jpg"
+            alt=""
+            class="hero-frame-photo"
+          />
+          <div class="hero-legibility-vignette"></div>
+        </div>
+
+        <!-- Centered Luminous Invitation Typography -->
+        <div class="hero-text-stack" id="heroTextStack">
+          <p class="hero-bismillah hero-stagger">In the name of Allah, Most Beneficent &amp; Most Merciful</p>
+
+          <p class="hero-eyebrow hero-stagger">
+            WE REQUEST THE HONOUR OF YOUR<br />
+            PRESENCE AT THE WEDDING OF
+          </p>
+
+          <h1 class="hero-name hero-stagger">Nadeem Saifi</h1>
+          <p class="hero-parent-label hero-stagger">SON OF</p>
+          <p class="hero-parent-name hero-stagger">Saleem Khan Saifi</p>
+          <p class="hero-parent-sub hero-stagger">(Grand S/o: Late Janab Yasin Khan)</p>
+
+          <div class="hero-ampersand hero-stagger" aria-hidden="true">&amp;</div>
+
+          <h2 class="hero-name hero-stagger">Iffat Shehreen</h2>
+          <p class="hero-parent-label hero-stagger">DAUGHTER OF</p>
+          <p class="hero-parent-name hero-stagger">Janab Sabir Hussain</p>
+          <p class="hero-parent-sub hero-stagger">(R/o Silvenza Hospital, Delhi Darwaza, Sambhal)</p>
+
+          <p class="hero-closing hero-stagger">
+            AS THEY BEGIN THEIR FOREVER IN<br />
+            FAITH AND LOVE.
+          </p>
+
+          <a href="#blessed-beginning" class="scroll-cue hero-stagger" aria-label="Scroll down to view details">
+            <span>SCROLL</span>
+            <span class="scroll-line"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 2: "A BLESSED BEGINNING" (00:08 - 00:09)
+           ============================================================== -->
+      <section class="paper-section blessed-section" id="blessed-beginning">
+        <div class="floral-divider floral-divider-seam" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="1"></canvas>
+        </div>
+
+        <div class="section-inner reveal-up">
+          <h2 class="script-heading">A Blessed Beginning</h2>
+          <p class="editorial-prose">
+            With hearts full of gratitude, <strong>Saleem Khan Saifi</strong> cordially invites you to share their immense pleasure on the auspicious occasion of the wedding ceremony of his beloved son. Your gracious presence is warmly awaited to shower your kind prayers and blessings upon them as per programme.
+          </p>
+          <p class="couple-signature">Nadeem &amp; Iffat</p>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="2"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 3: INTERACTIVE SCRATCH TO REVEAL DATE (00:10 - 00:15)
+           ============================================================== -->
+      <section class="paper-section scratch-section" id="save-the-date">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">A DATE TO HOLD CLOSE</p>
+          <h2 class="script-heading scratch-title" id="scratchHeading">Scratch to Reveal</h2>
+
+          <div class="scratch-frame-wrap" id="scratchFrameWrap">
+            <!-- Ornate Crimson Rose, Gold Filigree & Candelabra Border Canvas -->
+            <canvas class="scratch-border-canvas" id="scratchBorderCanvas" aria-hidden="true"></canvas>
+
+            <!-- Inner Date Card + Interactive Foil Canvas -->
+            <div class="scratch-window" id="scratchWindow">
+              <!-- Revealed Content Underneath -->
+              <div class="scratch-reveal-content" id="scratchRevealContent">
+                <p class="reveal-tag">YOU'RE INVITED!</p>
+                <p class="reveal-date">February 03, 2027</p>
+                <p class="reveal-time">Wednesday &bull; 07:00 PM</p>
+                <p class="reveal-note">Barat &amp; Nikah &bull; Mon, Feb 01, 2027</p>
+              </div>
+
+              <!-- Scratchable Crimson Velvet Foil Layer -->
+              <canvas
+                class="scratch-foil-canvas"
+                id="scratchFoilCanvas"
+                aria-label="Scratch off to reveal the wedding date"
+              ></canvas>
+
+              <!-- Sparkle Celebration Canvas -->
+              <canvas class="scratch-burst-canvas" id="scratchBurstCanvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <button type="button" class="instant-reveal-btn" id="instantRevealBtn">
+            Tap here to reveal instantly
+          </button>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="3"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 4: "MOMENTS, SOFTLY HELD" CAROUSEL (00:15 - 00:18)
+           ============================================================== -->
+      <section class="paper-section story-section" id="our-story">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">OUR STORY</p>
+          <h2 class="script-heading">Moments, softly held</h2>
+
+          <div class="carousel-frame" id="storyCarousel" role="region" aria-roledescription="carousel" aria-label="Wedding moments gallery">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="carouselTrack">
+
+              <!-- Slide 1: Hands Raised in Dua (Bespoke Editorial Artwork / Photo) -->
+              <article class="carousel-slide" aria-label="Slide 1 of 3: Hands raised in Dua">
+                <div class="moment-card moment-dua">
+                  <img
+                    src="assets/moment-1.jpg"
+                    alt="Bride and groom raising hands together in Dua"
+                    class="moment-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  />
+                  <!-- Fine-Art Illustrated Fallback if photo absent -->
+                  <svg class="moment-art-svg" viewBox="0 0 400 400" style="display:none;" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="duaSun" cx="50%" cy="22%" r="72%">
+                        <stop offset="0%" stop-color="#fff4d8" />
+                        <stop offset="42%" stop-color="#d8b589" />
+                        <stop offset="78%" stop-color="#6b2832" />
+                        <stop offset="100%" stop-color="#2b080f" />
+                      </radialGradient>
+                      <linearGradient id="silkIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f7efe3" />
+                        <stop offset="100%" stop-color="#cfb89b" />
+                      </linearGradient>
+                      <linearGradient id="velvetSleeve" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#7c0e22" />
+                        <stop offset="100%" stop-color="#30040c" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="400" fill="url(#duaSun)" />
+                    <!-- Soft Mosque Arch Silhouette -->
+                    <path d="M55,400 L55,160 Q55,70 200,32 Q345,70 345,160 L345,400 Z" fill="rgba(255,244,218,0.14)" stroke="rgba(250,225,172,0.4)" stroke-width="1.4" />
+                    <!-- Warm Bokeh Orbs -->
+                    <circle cx="110" cy="118" r="24" fill="rgba(255,242,202,0.28)" />
+                    <circle cx="290" cy="96" r="18" fill="rgba(255,242,202,0.24)" />
+                    <circle cx="200" cy="86" r="34" fill="rgba(255,248,225,0.22)" />
+                    <circle cx="318" cy="175" r="14" fill="rgba(255,226,162,0.22)" />
+                    <circle cx="84" cy="192" r="16" fill="rgba(255,226,162,0.2)" />
+                    <!-- Groom & Bride Raised Hands in Dua (Stylized Fine-Art) -->
+                    <!-- Left Couple Hands (Ivory Sherwani Sleeves) -->
+                    <path d="M72,400 L108,286 L154,296 L128,400 Z" fill="url(#silkIvory)" />
+                    <path d="M108,286 L154,296" stroke="#d5ab5d" stroke-width="4" />
+                    <path d="M114,288 C108,258 118,222 134,206 C140,224 146,246 150,276 C158,250 168,224 178,208 C184,228 184,264 166,294 Z" fill="#e9c8ad" stroke="#8c5840" stroke-width="1" />
+                    <!-- Right Couple Hands (Crimson Velvet + Gold Bangles) -->
+                    <path d="M328,400 L292,286 L246,296 L272,400 Z" fill="url(#velvetSleeve)" />
+                    <path d="M292,286 L246,296" stroke="#e5bd71" stroke-width="4.5" />
+                    <path d="M286,280 L248,289 M284,274 L250,283" stroke="#f5d58e" stroke-width="2" />
+                    <path d="M286,288 C292,258 282,222 266,206 C260,224 254,246 250,276 C242,250 232,224 222,208 C216,228 216,264 234,294 Z" fill="#ecd0b8" stroke="#7a3230" stroke-width="1" />
+                    <!-- Delicate Mehndi Motifs -->
+                    <circle cx="256" cy="256" r="6" fill="none" stroke="#6f1d1b" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="256" cy="256" r="2" fill="#6f1d1b" opacity="0.7" />
+                    <!-- Golden Crescent & Blessing Rays -->
+                    <path d="M206,120 A16,16 0 1,1 190,104 A12,12 0 1,0 206,120 Z" fill="#fff1c4" opacity="0.9" />
+                    <text x="200" y="366" text-anchor="middle" fill="#faebd7" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="18" letter-spacing="1.5">Bound by Prayers &amp; Grace</text>
+                  </svg>
+                  <div class="moment-caption">
+                    <span>Bound by prayers &amp; grace</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2: Intertwined Hands with Mehndi & Velvet -->
+              <article class="carousel-slide" aria-label="Slide 2 of 3: Forever intertwined">
+                <div class="moment-card moment-hands">
+                  <img
+                    src="assets/moment-2.jpg"
+                    alt="Bride and groom holding hands gently"
+                    class="moment-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  />
+                  <svg class="moment-art-svg" viewBox="0 0 400 400" style="display:none;" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="studioWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f2e9de" />
+                        <stop offset="60%" stop-color="#e3d5c5" />
+                        <stop offset="100%" stop-color="#cbb8a3" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="400" fill="url(#studioWarm)" />
+                    <rect x="20" y="20" width="360" height="360" fill="none" stroke="rgba(122,22,40,0.22)" stroke-width="1" />
+                    <!-- Groom Dark Sherwani Sleeve (Left) -->
+                    <path d="M0,130 L122,196 L94,250 L0,210 Z" fill="#1d181a" />
+                    <path d="M114,192 L128,200 L102,252 L88,246 Z" fill="#faf6f0" />
+                    <!-- Bride Crimson Velvet Sleeve (Right) -->
+                    <path d="M400,130 L278,196 L306,250 L400,210 Z" fill="#6b0d1e" />
+                    <path d="M278,196 L306,250" stroke="#e4bc72" stroke-width="5" />
+                    <path d="M288,190 L314,244" stroke="#f5dc9d" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <!-- Intertwined Hands Center -->
+                    <path d="M118,208 C148,194 186,196 208,214 C216,220 208,236 192,232 C170,228 148,232 108,240 Z" fill="#e5c1a4" stroke="#9b6e54" stroke-width="1" />
+                    <path d="M282,208 C252,194 214,196 192,214 C184,220 192,236 208,232 C230,228 252,232 292,240 Z" fill="#ecccb3" stroke="#853b36" stroke-width="1" />
+                    <!-- Mehndi Lace & Diamond Ring -->
+                    <circle cx="242" cy="216" r="8" fill="none" stroke="#6c1c1e" stroke-width="1.2" opacity="0.7" />
+                    <circle cx="212" cy="214" r="4.5" fill="none" stroke="#d8ab54" stroke-width="2" />
+                    <circle cx="212" cy="210" r="2.2" fill="#ffffff" />
+                    <!-- Delicate Gold Frame Accents -->
+                    <text x="200" y="96" text-anchor="middle" fill="#6e1627" font-family="'Pinyon Script', cursive" font-size="34">N &amp; I</text>
+                    <line x1="150" y1="112" x2="250" y2="112" stroke="#c5974b" stroke-width="0.9" />
+                    <text x="200" y="346" text-anchor="middle" fill="#5e1624" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="18" letter-spacing="1.2">Two Souls, One Destiny</text>
+                  </svg>
+                  <div class="moment-caption">
+                    <span>Two souls, one destiny</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3: Real Generated Fine-Art Portrait (assets/moment-3.jpg) -->
+              <article class="carousel-slide" aria-label="Slide 3 of 3: Walking into forever">
+                <div class="moment-card moment-forever">
+                  <img
+                    src="assets/moment-3.jpg"
+                    alt="Nadeem and Iffat standing together beneath warm palace fairy lights"
+                    class="moment-photo"
+                  />
+                  <div class="moment-caption">
+                    <span>Walking hand in hand into forever</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+            </div>
+
+            <!-- Subtle Prev/Next Controls -->
+            <button type="button" class="carousel-nav carousel-prev" id="carouselPrev" aria-label="Previous moment">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-nav carousel-next" id="carouselNext" aria-label="Next moment">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Select story slide">
+            <button type="button" class="dot is-active" data-slide="0" aria-label="Moment 1" aria-selected="true"></button>
+            <button type="button" class="dot" data-slide="1" aria-label="Moment 2" aria-selected="false"></button>
+            <button type="button" class="dot" data-slide="2" aria-label="Moment 3" aria-selected="false"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 5: LIVE COUNTDOWN BANNER (00:18 - 00:20)
+           ============================================================== -->
+      <section class="velvet-band countdown-section" id="countdown">
+        <div class="floral-divider floral-divider-band-top" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="4" data-divider-dark="true"></canvas>
+        </div>
+
+        <div class="section-inner reveal-up">
+          <p class="velvet-eyebrow" id="countdownEyebrow">UNTIL WE SAY QUBOOL HAI</p>
+          <h2 class="script-heading script-heading-light">Counting every heartbeat</h2>
+
+          <!-- Toggle Between Nikah (Feb 01) & Walima (Feb 03) -->
+          <div class="countdown-tabs" role="tablist" aria-label="Countdown target event">
+            <button type="button" class="cd-tab is-active" data-target="nikah" role="tab" aria-selected="true">Nikah &bull; Feb 01</button>
+            <button type="button" class="cd-tab" data-target="walima" role="tab" aria-selected="false">Walima &bull; Feb 03</button>
+          </div>
+
+          <div class="countdown-grid" id="countdownGrid" aria-live="polite">
+            <div class="cd-unit">
+              <span class="cd-value" id="cdDays">00</span>
+              <span class="cd-label">DAYS</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-value" id="cdHours">00</span>
+              <span class="cd-label">HOURS</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-value" id="cdMinutes">00</span>
+              <span class="cd-label">MINUTES</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-value" id="cdSeconds">00</span>
+              <span class="cd-label">SECONDS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floral-divider floral-divider-band-bottom" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="5" data-divider-dark="true"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 6: BARAT & NIKAH TIMELINE — "OUR NIKAH DAY" (00:20 - 00:22)
+           ============================================================== -->
+      <section class="paper-section timeline-section" id="nikah-day">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">THE CELEBRATION &bull; MONDAY, 01 FEBRUARY 2027</p>
+          <h2 class="script-heading">Our Nikah day</h2>
+
+          <ol class="schedule-timeline">
+            <li class="timeline-item">
+              <span class="tl-time">03:00 PM</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-body">
+                <h3>Sehrabandi</h3>
+                <p>Traditional tying of the sehra &amp; prayers</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-time">04:00 PM</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-body">
+                <h3>Departure of Barat</h3>
+                <p>Joyous royal wedding procession</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-time">08:00 PM</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-body">
+                <h3>Dinner</h3>
+                <p>A royal feast &amp; warm hospitality</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-time">09:00 PM</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-body">
+                <h3>Nikah</h3>
+                <p>Solemnisation &amp; dua</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="tl-time">11:00 PM</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-body">
+                <h3>Ruksati</h3>
+                <p>Heartfelt farewell &amp; new beginnings</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="timeline-venue-note">
+            Venue: <strong>A.R. Resort</strong>, Hasanpur Road, Sambhal (U.P.)
+          </p>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="6"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 7: FEATURED VELVET VENUE CARD (00:23 - 00:24)
+           ============================================================== -->
+      <section class="paper-section venue-section" id="venue">
+        <div class="section-inner reveal-up">
+          <div class="venue-velvet-card">
+            <div class="venue-inner-border">
+              <p class="venue-eyebrow">THE VENUE &bull; DAWAT-E-WALIMA</p>
+              <h2 class="venue-name">The Imperial</h2>
+              <p class="venue-address">By TPM, Sikri, Faridabad</p>
+              <p class="venue-datetime">Wednesday, 03 Feb 2027 &bull; 07:00 PM</p>
+              <a
+                class="outline-btn outline-btn-light"
+                href="https://www.google.com/maps/search/?api=1&query=The+Imperial+By+TPM+Sikri+Faridabad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VIEW ON GOOGLE MAPS
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="7"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 8: DRESS CODE — "FESTIVE FORMAL" (00:25 - 00:26)
+           ============================================================== -->
+      <section class="paper-section dresscode-section" id="dress-code">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">DRESS CODE</p>
+          <h2 class="script-heading">Festive Formal</h2>
+          <p class="editorial-prose">
+            Traditional or formal attire is encouraged. Sarees, lehengas, anarkalis, sherwanis, kurtas, suits, and formal dresses are all welcome. Celebrate with us in timeless royal velvet, gold, and ivory hues.
+          </p>
+
+          <div class="swatch-row" aria-label="Suggested colour palette">
+            <span class="swatch" style="--swatch:#281016;" title="Midnight Plum"></span>
+            <span class="swatch" style="--swatch:#680E1E;" title="Royal Velvet"></span>
+            <span class="swatch" style="--swatch:#98283B;" title="Crimson Rose"></span>
+            <span class="swatch" style="--swatch:#D7B067;" title="Champagne Gold"></span>
+            <span class="swatch swatch-light" style="--swatch:#F6F0E6;" title="Warm Ivory"></span>
+          </div>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="8"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 9: THE FESTIVITIES — "DAYS FILLED WITH JOY" (00:27 - 00:29)
+           ============================================================== -->
+      <section class="paper-section festivities-section" id="festivities">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">THE FESTIVITIES</p>
+          <h2 class="script-heading">Days filled with joy</h2>
+
+          <div class="festivity-cards">
+            <!-- Event 1: Barat & Nikah -->
+            <article class="festivity-card">
+              <p class="fc-blessing">Barat Invitation</p>
+              <h3 class="fc-title">Barat &amp; Nikah</h3>
+              <p class="fc-meta">MON, FEB 01, 2027 &bull; 03:00 PM ONWARDS</p>
+              <p class="fc-venue">A.R. Resort, Hasanpur Road, Sambhal (U.P.)</p>
+              <p class="fc-detail">Sehrabandi 3:00 PM &middot; Barat 4:00 PM &middot; Dinner 8:00 PM &middot; Nikah 9:00 PM &middot; Ruksati 11:00 PM</p>
+              <a
+                class="outline-btn outline-btn-dark"
+                href="https://www.google.com/maps/search/?api=1&query=A.R.+Resort+Hasanpur+Road+Sambhal+Uttar+Pradesh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VIEW ON GOOGLE MAPS
+              </a>
+            </article>
+
+            <!-- Event 2: Dawat-e-Walima -->
+            <article class="festivity-card">
+              <p class="fc-blessing">Inshallah</p>
+              <h3 class="fc-title">Dawat-e-Walima</h3>
+              <p class="fc-meta">WEDNESDAY, FEBRUARY 03, 2027 &bull; 07:00 PM</p>
+              <p class="fc-venue">The Imperial by TPM, Sikri, Faridabad</p>
+              <p class="fc-detail">Reception &amp; Grand Walima Feast</p>
+              <a
+                class="outline-btn outline-btn-dark"
+                href="https://www.google.com/maps/search/?api=1&query=The+Imperial+By+TPM+Sikri+Faridabad"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VIEW ON GOOGLE MAPS
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <div class="floral-divider" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="9"></canvas>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 10: FAMILY BLESSINGS — R.S.V.P., W.B.C.F. & HOST DETAILS
+           ============================================================== -->
+      <section class="paper-section family-section" id="rsvp">
+        <div class="section-inner reveal-up">
+          <p class="micro-eyebrow">WITH WARMEST REGARDS</p>
+          <h2 class="script-heading">Awaiting Your Presence</h2>
+
+          <div class="family-grid">
+            <div class="family-card">
+              <h3 class="family-card-title">R.S.V.P.</h3>
+              <ul class="family-list">
+                <li>Yamin Khan <em>(Chacha)</em></li>
+                <li>Yakeen Khan</li>
+                <li>Jahir Khan</li>
+                <li>Yunus Khan</li>
+                <li>Mehruddin</li>
+                <li>Sameem Khan</li>
+                <li>Vakeel Khan</li>
+                <li>Shakil Khan</li>
+                <li>Nafees Saifi</li>
+              </ul>
+            </div>
+
+            <div class="family-card">
+              <h3 class="family-card-title">W.B.C.F.</h3>
+              <p class="family-card-sub">With Best Compliments From</p>
+              <ul class="family-list">
+                <li>Mohsin &amp; Arman</li>
+                <li>Shoiab &amp; Zaid</li>
+                <li>Arshan</li>
+                <li>All Saifi Family &amp; Friends</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Host & Residence Contact Block (From Page 1 of PDF) -->
+          <div class="host-card">
+            <p class="host-eyebrow">FROM</p>
+            <p class="host-company">SNM CUSTOM STEEL</p>
+            <p class="host-name">Mr. Saleem Khan Saifi</p>
+            <p class="host-address">House No. 3, Gali No. 3, Sector-3, Faridabad</p>
+
+            <div class="phone-pills" aria-label="Contact numbers">
+              <a href="tel:+918860883148" class="phone-pill">8860883148</a>
+              <a href="tel:+919910572101" class="phone-pill">9910572101</a>
+              <a href="tel:+917355166286" class="phone-pill">7355166286</a>
+              <a href="tel:+918750811171" class="phone-pill">8750811171</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECTION 11: VELVET CLOSING FOOTER (00:29 - 00:30)
+           ============================================================== -->
+      <footer class="velvet-band footer-section" id="footer">
+        <div class="floral-divider floral-divider-band-top" aria-hidden="true">
+          <canvas class="floral-divider-canvas" data-divider-seed="10" data-divider-dark="true"></canvas>
+        </div>
+
+        <div class="section-inner reveal-up">
+          <p class="velvet-eyebrow">WITH ALL OUR HEARTS</p>
+          <h2 class="script-heading script-heading-light">Your presence is our present</h2>
+          <p class="footer-note">
+            Your love, prayers, and gracious presence are the greatest gift we could ever ask for as Nadeem &amp; Iffat begin their forever.
+          </p>
+
+          <div class="footer-actions">
+            <button type="button" class="outline-btn outline-btn-light" id="saveCalendarBtn">
+              SAVE DATES TO CALENDAR
+            </button>
+            <button type="button" class="ghost-link-btn" id="replayIntroBtn">
+              &#8634; Replay Envelope Opening
+            </button>
+          </div>
+
+          <div class="footer-monogram" aria-label="Nadeem and Iffat monogram">
+            <span>N &amp; I</span>
+            <small>01 &amp; 03 &bull; FEBRUARY &bull; 2027</small>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
